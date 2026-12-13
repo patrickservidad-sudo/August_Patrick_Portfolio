@@ -1,0 +1,1524 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Online Passbook Bank</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    margin: 0;
+    background: #fff3f8;
+    color: #333;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* BANK LOGO */
+
+.logo {
+    width: 65px;
+    height: 65px;
+    background: #d63384;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: auto;
+}
+
+.logo svg {
+    width: 43px;
+    height: 43px;
+}
+
+/* LOGIN AND SIGNUP */
+
+.auth-container {
+    background: white;
+    width: 390px;
+    max-width: 92%;
+    padding: 30px;
+    margin: 50px auto;
+    border-radius: 18px;
+    text-align: center;
+    box-shadow: 0 5px 20px #00000015;
+}
+
+h2 {
+    color: #d63384;
+}
+
+.subtitle {
+    color: #888;
+    font-size: 13px;
+}
+
+input {
+    width: 100%;
+    padding: 13px;
+    margin: 9px 0;
+    border: 1px solid #e8c3d3;
+    border-radius: 8px;
+    outline: none;
+    font-size: 14px;
+}
+
+input:focus {
+    border-color: #d63384;
+}
+
+input:disabled {
+    background: #f5f5f5;
+    color: #777;
+}
+
+label {
+    display: block;
+    text-align: left;
+    font-size: 13px;
+    font-weight: bold;
+    margin-top: 12px;
+}
+
+button {
+    background: #d63384;
+    color: white;
+    border: none;
+    padding: 13px;
+    width: 100%;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+button:hover {
+    background: #b9236c;
+}
+
+.secondary {
+    background: #f8d5e5;
+    color: #a51d60;
+}
+
+.secondary:hover {
+    background: #f2bad2;
+}
+
+.link {
+    display: block;
+    color: #d63384;
+    margin-top: 15px;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.message {
+    color: #d63384;
+    font-size: 13px;
+    margin-top: 12px;
+    text-align: center;
+}
+
+/* HEADER */
+
+header {
+    background: white;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 8px #00000010;
+    gap: 10px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #d63384;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+.brand .logo {
+    width: 45px;
+    height: 45px;
+    margin: 0;
+}
+
+.brand .logo svg {
+    width: 30px;
+    height: 30px;
+}
+
+.logout {
+    width: auto;
+    padding: 10px 18px;
+    margin: 0;
+}
+
+/* DASHBOARD */
+
+.dashboard {
+    max-width: 1100px;
+    margin: 30px auto;
+    padding: 15px;
+}
+
+.welcome {
+    margin-bottom: 25px;
+}
+
+.welcome h2 {
+    margin-bottom: 5px;
+}
+
+.balance-card {
+    background: linear-gradient(120deg, #d63384, #f18ab7);
+    color: white;
+    padding: 30px;
+    border-radius: 16px;
+    margin-bottom: 25px;
+    box-shadow: 0 5px 15px #d6338430;
+}
+
+.balance-card h1 {
+    font-size: 35px;
+    margin: 10px 0;
+}
+
+.balance-card p {
+    opacity: .95;
+}
+
+/* DASHBOARD CARDS */
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+}
+
+.card {
+    background: white;
+    padding: 23px;
+    border-radius: 14px;
+    box-shadow: 0 3px 12px #0000000c;
+}
+
+.card h3 {
+    color: #d63384;
+}
+
+.card .icon {
+    font-size: 32px;
+}
+
+.card button {
+    margin-top: 15px;
+}
+
+/* CONTENT SECTIONS */
+
+.section {
+    display: none;
+}
+
+.section.active {
+    display: block;
+}
+
+.profile-box {
+    background: white;
+    padding: 25px;
+    margin-top: 20px;
+    border-radius: 15px;
+    box-shadow: 0 3px 12px #0000000c;
+}
+
+.profile-box h2 {
+    text-align: center;
+}
+
+.profile-icon {
+    width: 85px;
+    height: 85px;
+    border-radius: 50%;
+    background: #f8d5e5;
+    color: #d63384;
+    font-size: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 15px auto;
+}
+
+.profile-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+}
+
+.profile-actions button {
+    width: auto;
+    min-width: 130px;
+    padding: 12px 20px;
+}
+
+/* TRANSACTION HISTORY */
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 20px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 13px;
+    min-width: 480px;
+}
+
+th {
+    background: #ffe0ed;
+    color: #b9236c;
+}
+
+th, td {
+    padding: 14px 12px;
+    border-bottom: 1px solid #f1dce6;
+}
+
+.deposit-text {
+    color: #159447;
+    font-weight: bold;
+}
+
+.withdraw-text {
+    color: #d63384;
+    font-weight: bold;
+}
+
+.empty {
+    text-align: center;
+    padding: 25px;
+    color: #888;
+}
+
+.back-button {
+    margin-top: 20px;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    color: #999;
+    font-size: 12px;
+    padding: 20px;
+}
+
+@media(max-width: 500px) {
+    header {
+        padding: 12px;
+    }
+
+    .brand {
+        font-size: 12px;
+    }
+
+    .logout {
+        padding: 10px;
+        font-size: 11px;
+    }
+
+    .balance-card h1 {
+        font-size: 29px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- BANK LOGO SVG -->
+
+<svg style="display:none">
+</svg>
+
+
+<!-- =========================
+     LOGIN PAGE
+========================= -->
+
+<div class="auth-container" id="loginPage">
+
+    <div class="logo">
+        <svg viewBox="0 0 100 100" fill="none">
+            <path d="M10 36 L50 12 L90 36 Z" fill="white"/>
+            <path d="M17 40 H83 V46 H17 Z" fill="white"/>
+            <path d="M23 49 V76 M42 49 V76 M58 49 V76 M77 49 V76"
+            stroke="white" stroke-width="7"/>
+            <path d="M12 80 H88 V88 H12 Z" fill="white"/>
+        </svg>
+    </div>
+
+    <h2>MY ONLINE PASSBOOK</h2>
+
+    <p class="subtitle">
+        Your Money, Your Future, Your Security.
+    </p>
+
+    <input type="email" id="loginEmail"
+    placeholder="Email Address">
+
+    <input type="password" id="loginPassword"
+    placeholder="Password">
+
+    <button onclick="login()">LOG IN</button>
+
+    <span class="link" onclick="showPage('forgotPage')">
+        Forgot Password?
+    </span>
+
+    <p class="subtitle">Don't have an account?</p>
+
+    <button class="secondary"
+    onclick="showPage('signupPage')">
+        CREATE NEW ACCOUNT
+    </button>
+
+    <p class="message" id="loginMessage"></p>
+
+</div>
+
+
+<!-- =========================
+     SIGN UP PAGE
+========================= -->
+
+<div class="auth-container hidden" id="signupPage">
+
+    <div class="logo">
+        <span style="font-size:32px">🏦</span>
+    </div>
+
+    <h2>Create Account</h2>
+
+    <p class="subtitle">
+        Register your Online Passbook.
+    </p>
+
+    <input type="text" id="signupName"
+    placeholder="Full Name">
+
+    <input type="email" id="signupEmail"
+    placeholder="Email Address">
+
+    <input type="password" id="signupPassword"
+    placeholder="Create Password">
+
+    <input type="password" id="confirmPassword"
+    placeholder="Confirm Password">
+
+    <button onclick="signup()">SIGN UP</button>
+
+    <span class="link" onclick="showPage('loginPage')">
+        Already have an account? Log In
+    </span>
+
+    <p class="message" id="signupMessage"></p>
+
+</div>
+
+
+<!-- =========================
+     FORGOT PASSWORD
+========================= -->
+
+<div class="auth-container hidden" id="forgotPage">
+
+    <div class="logo">
+        <span style="font-size:32px">🔐</span>
+    </div>
+
+    <h2>Forgot Password?</h2>
+
+    <p class="subtitle">
+        Reset your demo account password.
+    </p>
+
+    <input type="email" id="forgotEmail"
+    placeholder="Registered Email">
+
+    <input type="password" id="forgotNewPassword"
+    placeholder="New Password">
+
+    <button onclick="resetPassword()">
+        RESET PASSWORD
+    </button>
+
+    <span class="link" onclick="showPage('loginPage')">
+        Back to Login
+    </span>
+
+    <p class="message" id="forgotMessage"></p>
+
+</div>
+
+
+<!-- =========================
+     MAIN DASHBOARD
+========================= -->
+
+<div id="dashboardPage" class="hidden">
+
+<header>
+
+    <div class="brand">
+
+        <div class="logo">
+            <svg viewBox="0 0 100 100" fill="none">
+                <path d="M10 36 L50 12 L90 36 Z" fill="white"/>
+                <path d="M17 40 H83 V46 H17 Z" fill="white"/>
+                <path d="M23 49 V76 M42 49 V76 M58 49 V76 M77 49 V76"
+                stroke="white" stroke-width="7"/>
+                <path d="M12 80 H88 V88 H12 Z" fill="white"/>
+            </svg>
+        </div>
+
+        MY ONLINE PASSBOOK BANK
+
+    </div>
+
+    <button class="logout" onclick="logout()">
+        LOG OUT
+    </button>
+
+</header>
+
+
+<div class="dashboard">
+
+
+<!-- HOME SECTION -->
+
+<div class="section active" id="homeSection">
+
+    <div class="welcome">
+
+        <h2>
+            Hello, <span id="welcomeName">User</span>! 👋
+        </h2>
+
+        <p class="subtitle">
+            Welcome to your online banking dashboard.
+        </p>
+
+    </div>
+
+
+    <!-- BALANCE -->
+
+    <div class="balance-card">
+
+        <p>YOUR AVAILABLE BALANCE</p>
+
+        <h1 id="accountBalance">₱1,000.00</h1>
+
+        <p>My Online Passbook Account</p>
+
+    </div>
+
+
+    <!-- DASHBOARD MENU -->
+
+    <div class="cards">
+
+        <div class="card">
+
+            <div class="icon">💰</div>
+
+            <h3>Deposit Money</h3>
+
+            <p>Add money to your account balance.</p>
+
+            <button onclick="openSection('depositSection')">
+                DEPOSIT
+            </button>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="icon">💸</div>
+
+            <h3>Withdraw Money</h3>
+
+            <p>Withdraw money from your balance.</p>
+
+            <button onclick="openSection('withdrawSection')">
+                WITHDRAW
+            </button>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="icon">📜</div>
+
+            <h3>Payment History</h3>
+
+            <p>View all your transactions.</p>
+
+            <button onclick="openSection('historySection')">
+                VIEW HISTORY
+            </button>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="icon">👤</div>
+
+            <h3>My Profile</h3>
+
+            <p>Manage your personal information.</p>
+
+            <button onclick="openSection('profileSection')">
+                VIEW PROFILE
+            </button>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="icon">🔒</div>
+
+            <h3>Security Settings</h3>
+
+            <p>Change and update your password.</p>
+
+            <button onclick="openSection('passwordSection')">
+                CHANGE PASSWORD
+            </button>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="icon">📧</div>
+
+            <h3>Account Email</h3>
+
+            <p id="dashboardEmail"></p>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =========================
+     DEPOSIT SECTION
+========================= -->
+
+<div class="section" id="depositSection">
+
+    <div class="profile-box">
+
+        <div class="profile-icon">💰</div>
+
+        <h2>Deposit Money</h2>
+
+        <p class="subtitle" style="text-align:center">
+            Add money to your account.
+        </p>
+
+        <label>Deposit Amount (PHP)</label>
+
+        <input type="number" id="depositAmount"
+        placeholder="Enter amount"
+        min="0.01" step="0.01">
+
+        <button onclick="depositMoney()">
+            CONFIRM DEPOSIT
+        </button>
+
+        <button class="secondary"
+        onclick="openSection('homeSection')">
+            BACK TO DASHBOARD
+        </button>
+
+        <p class="message" id="depositMessage"></p>
+
+    </div>
+
+</div>
+
+
+<!-- =========================
+     WITHDRAW SECTION
+========================= -->
+
+<div class="section" id="withdrawSection">
+
+    <div class="profile-box">
+
+        <div class="profile-icon">💸</div>
+
+        <h2>Withdraw Money</h2>
+
+        <p class="subtitle" style="text-align:center">
+            Withdraw from your available balance.
+        </p>
+
+        <label>Withdrawal Amount (PHP)</label>
+
+        <input type="number" id="withdrawAmount"
+        placeholder="Enter amount"
+        min="0.01" step="0.01">
+
+        <button onclick="withdrawMoney()">
+            CONFIRM WITHDRAWAL
+        </button>
+
+        <button class="secondary"
+        onclick="openSection('homeSection')">
+            BACK TO DASHBOARD
+        </button>
+
+        <p class="message" id="withdrawMessage"></p>
+
+    </div>
+
+</div>
+
+
+<!-- =========================
+     PAYMENT HISTORY
+========================= -->
+
+<div class="section" id="historySection">
+
+    <div class="profile-box">
+
+        <div class="profile-icon">📜</div>
+
+        <h2>Payment History</h2>
+
+        <p class="subtitle" style="text-align:center">
+            Your deposits and withdrawals.
+        </p>
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>Date & Time</th>
+                        <th>Transaction</th>
+                        <th>Amount</th>
+                        <th>Balance</th>
+                    </tr>
+
+                </thead>
+
+                <tbody id="historyTable">
+
+                    <tr>
+                        <td colspan="4" class="empty">
+                            No transactions yet.
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <button class="secondary"
+        onclick="openSection('homeSection')">
+            BACK TO DASHBOARD
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- =========================
+     PROFILE SECTION
+========================= -->
+
+<div class="section" id="profileSection">
+
+    <div class="profile-box">
+
+        <div class="profile-icon">👤</div>
+
+        <h2>My Profile</h2>
+
+        <p class="subtitle" style="text-align:center">
+            Manage your account details.
+        </p>
+
+        <label>Full Name</label>
+
+        <input type="text" id="profileName"
+        placeholder="Your Full Name">
+
+        <label>Email Address</label>
+
+        <input type="email" id="profileEmail"
+        disabled>
+
+        <div class="profile-actions">
+
+            <button onclick="saveProfile()">
+                SAVE CHANGES
+            </button>
+
+            <button class="secondary"
+            onclick="openSection('homeSection')">
+                BACK
+            </button>
+
+        </div>
+
+        <p class="message" id="profileMessage"></p>
+
+    </div>
+
+</div>
+
+
+<!-- =========================
+     CHANGE PASSWORD
+========================= -->
+
+<div class="section" id="passwordSection">
+
+    <div class="profile-box">
+
+        <div class="profile-icon">🔐</div>
+
+        <h2>Change Password</h2>
+
+        <p class="subtitle" style="text-align:center">
+            Keep your account protected.
+        </p>
+
+        <label>Current Password</label>
+
+        <input type="password" id="oldPassword"
+        placeholder="Current Password">
+
+        <label>New Password</label>
+
+        <input type="password" id="newPassword"
+        placeholder="New Password">
+
+        <label>Confirm New Password</label>
+
+        <input type="password" id="confirmNewPassword"
+        placeholder="Confirm New Password">
+
+        <div class="profile-actions">
+
+            <button onclick="changePassword()">
+                UPDATE PASSWORD
+            </button>
+
+            <button class="secondary"
+            onclick="openSection('homeSection')">
+                BACK
+            </button>
+
+        </div>
+
+        <p class="message" id="passwordMessage"></p>
+
+    </div>
+
+</div>
+
+</div>
+
+<footer>
+    © 2026 My Online Passbook Bank | School Project
+</footer>
+
+</div>
+
+
+<!-- =========================
+     JAVASCRIPT
+========================= -->
+
+<script>
+
+// PAGE NAVIGATION
+
+function showPage(pageId) {
+
+    document.querySelectorAll(".auth-container").forEach(page => {
+        page.classList.add("hidden");
+    });
+
+    document.getElementById("dashboardPage").classList.add("hidden");
+
+    document.getElementById(pageId).classList.remove("hidden");
+}
+
+
+// GET USERS
+
+function getUsers() {
+
+    return JSON.parse(localStorage.getItem("users")) || [];
+
+}
+
+
+// GET CURRENT ACCOUNT
+
+function currentAccount() {
+
+    let email = localStorage.getItem("loggedInUser");
+
+    if (!email) return null;
+
+    let users = getUsers();
+
+    let account = users.find(user => user.email === email);
+
+    if (account) {
+
+        if (typeof account.balance !== "number") {
+            account.balance = 1000;
+        }
+
+        if (!Array.isArray(account.transactions)) {
+            account.transactions = [];
+        }
+
+        saveAccount(account);
+
+    }
+
+    return account;
+
+}
+
+
+// SAVE ACCOUNT
+
+function saveAccount(account) {
+
+    let users = getUsers();
+
+    let index = users.findIndex(user =>
+        user.email === account.email
+    );
+
+    if (index !== -1) {
+
+        users[index] = account;
+
+        localStorage.setItem("users", JSON.stringify(users));
+
+    }
+
+}
+
+
+// FORMAT MONEY
+
+function formatMoney(amount) {
+
+    return "₱" + amount.toLocaleString("en-PH", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+    });
+
+}
+
+
+// SIGN UP
+
+function signup() {
+
+    let name = document.getElementById("signupName").value.trim();
+
+    let email = document.getElementById("signupEmail")
+        .value.trim().toLowerCase();
+
+    let password = document.getElementById("signupPassword").value;
+
+    let confirm = document.getElementById("confirmPassword").value;
+
+    let message = document.getElementById("signupMessage");
+
+    if (!name || !email || !password || !confirm) {
+
+        message.innerText = "Please complete all fields.";
+
+        return;
+
+    }
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+
+        message.innerText = "Please enter a valid email address.";
+
+        return;
+
+    }
+
+    if (password.length < 6) {
+
+        message.innerText = "Password must be at least 6 characters.";
+
+        return;
+
+    }
+
+    if (password !== confirm) {
+
+        message.innerText = "Passwords do not match.";
+
+        return;
+
+    }
+
+    let users = getUsers();
+
+    if (users.some(user => user.email === email)) {
+
+        message.innerText = "Email is already registered.";
+
+        return;
+
+    }
+
+    users.push({
+
+        name: name,
+        email: email,
+        password: password,
+
+        balance: 1000,
+
+        transactions: []
+
+    });
+
+    localStorage.setItem("users", JSON.stringify(users));
+
+    alert("Account successfully created!");
+
+    document.getElementById("loginEmail").value = email;
+
+    document.getElementById("signupName").value = "";
+    document.getElementById("signupEmail").value = "";
+    document.getElementById("signupPassword").value = "";
+    document.getElementById("confirmPassword").value = "";
+
+    showPage("loginPage");
+
+}
+
+
+// LOGIN
+
+function login() {
+
+    let email = document.getElementById("loginEmail")
+        .value.trim().toLowerCase();
+
+    let password = document.getElementById("loginPassword").value;
+
+    let users = getUsers();
+
+    let account = users.find(user =>
+        user.email === email && user.password === password
+    );
+
+    if (!account) {
+
+        document.getElementById("loginMessage").innerText =
+            "Incorrect email or password!";
+
+        return;
+
+    }
+
+    localStorage.setItem("loggedInUser", account.email);
+
+    loadDashboard(account);
+
+}
+
+
+// LOAD DASHBOARD
+
+function loadDashboard(account) {
+
+    document.getElementById("welcomeName").innerText = account.name;
+
+    document.getElementById("dashboardEmail").innerText = account.email;
+
+    document.getElementById("profileName").value = account.name;
+
+    document.getElementById("profileEmail").value = account.email;
+
+    document.getElementById("loginPassword").value = "";
+
+    document.getElementById("dashboardPage").classList.remove("hidden");
+
+    document.querySelectorAll(".auth-container").forEach(page => {
+        page.classList.add("hidden");
+    });
+
+    updateBalance();
+
+    openSection("homeSection");
+
+}
+
+
+// UPDATE BALANCE
+
+function updateBalance() {
+
+    let account = currentAccount();
+
+    if (!account) return;
+
+    document.getElementById("accountBalance").innerText =
+        formatMoney(account.balance);
+
+}
+
+
+// OPEN DASHBOARD SECTION
+
+function openSection(sectionId) {
+
+    document.querySelectorAll(".section").forEach(section => {
+
+        section.classList.remove("active");
+
+    });
+
+    document.getElementById(sectionId).classList.add("active");
+
+    if (sectionId === "homeSection") {
+
+        updateBalance();
+
+    }
+
+    if (sectionId === "historySection") {
+
+        displayHistory();
+
+    }
+
+    if (sectionId === "profileSection") {
+
+        let account = currentAccount();
+
+        if (account) {
+            document.getElementById("profileName").value = account.name;
+            document.getElementById("profileEmail").value = account.email;
+        }
+
+    }
+
+}
+
+
+// RECORD TRANSACTION
+
+function addTransaction(account, type, amount) {
+
+    account.transactions.unshift({
+
+        type: type,
+
+        amount: amount,
+
+        balance: account.balance,
+
+        date: new Date().toLocaleString("en-PH")
+
+    });
+
+    saveAccount(account);
+
+}
+
+
+// DEPOSIT MONEY
+
+function depositMoney() {
+
+    let account = currentAccount();
+
+    if (!account) return;
+
+    let amount = Number(
+        document.getElementById("depositAmount").value
+    );
+
+    let message = document.getElementById("depositMessage");
+
+    if (!Number.isFinite(amount) || amount <= 0) {
+
+        message.innerText = "Please enter a valid amount.";
+
+        return;
+
+    }
+
+    if (!confirm("Are you sure you want to deposit " +
+        formatMoney(amount) + "?")) {
+
+        return;
+
+    }
+
+    account.balance += amount;
+
+    addTransaction(account, "Deposit", amount);
+
+    updateBalance();
+
+    document.getElementById("depositAmount").value = "";
+
+    message.innerText = "Deposit successful!";
+
+    alert("Successfully deposited " + formatMoney(amount));
+
+}
+
+
+// WITHDRAW MONEY
+
+function withdrawMoney() {
+
+    let account = currentAccount();
+
+    if (!account) return;
+
+    let amount = Number(
+        document.getElementById("withdrawAmount").value
+    );
+
+    let message = document.getElementById("withdrawMessage");
+
+    if (!Number.isFinite(amount) || amount <= 0) {
+
+        message.innerText = "Please enter a valid amount.";
+
+        return;
+
+    }
+
+    if (amount > account.balance) {
+
+        message.innerText = "Insufficient balance!";
+
+        return;
+
+    }
+
+    if (!confirm("Are you sure you want to withdraw " +
+        formatMoney(amount) + "?")) {
+
+        return;
+
+    }
+
+    account.balance -= amount;
+
+    addTransaction(account, "Withdrawal", amount);
+
+    updateBalance();
+
+    document.getElementById("withdrawAmount").value = "";
+
+    message.innerText = "Withdrawal successful!";
+
+    alert("Successfully withdrew " + formatMoney(amount));
+
+}
+
+
+// PAYMENT HISTORY
+
+function displayHistory() {
+
+    let account = currentAccount();
+
+    let table = document.getElementById("historyTable");
+
+    if (!account) return;
+
+    table.innerHTML = "";
+
+    if (account.transactions.length === 0) {
+
+        let row = document.createElement("tr");
+
+        let cell = document.createElement("td");
+
+        cell.colSpan = 4;
+        cell.className = "empty";
+        cell.textContent = "No transactions yet.";
+
+        row.appendChild(cell);
+
+        table.appendChild(row);
+
+        return;
+
+    }
+
+    account.transactions.forEach(transaction => {
+
+        let row = document.createElement("tr");
+
+        let dateCell = document.createElement("td");
+
+        dateCell.textContent = transaction.date;
+
+        let typeCell = document.createElement("td");
+
+        typeCell.textContent = transaction.type;
+
+        let amountCell = document.createElement("td");
+
+        amountCell.textContent =
+            (transaction.type === "Deposit" ? "+" : "-") +
+            formatMoney(transaction.amount);
+
+        amountCell.className =
+            transaction.type === "Deposit"
+            ? "deposit-text"
+            : "withdraw-text";
+
+        let balanceCell = document.createElement("td");
+
+        balanceCell.textContent = formatMoney(transaction.balance);
+
+        row.appendChild(dateCell);
+        row.appendChild(typeCell);
+        row.appendChild(amountCell);
+        row.appendChild(balanceCell);
+
+        table.appendChild(row);
+
+    });
+
+}
+
+
+// EDIT PROFILE
+
+function saveProfile() {
+
+    let account = currentAccount();
+
+    if (!account) return;
+
+    let newName = document.getElementById("profileName")
+        .value.trim();
+
+    let message = document.getElementById("profileMessage");
+
+    if (!newName) {
+
+        message.innerText = "Name cannot be empty.";
+
+        return;
+
+    }
+
+    account.name = newName;
+
+    saveAccount(account);
+
+    document.getElementById("welcomeName").innerText = newName;
+
+    message.innerText = "Profile successfully updated!";
+
+}
+
+
+// CHANGE PASSWORD
+
+function changePassword() {
+
+    let account = currentAccount();
+
+    if (!account) return;
+
+    let oldPassword = document.getElementById("oldPassword").value;
+
+    let newPassword = document.getElementById("newPassword").value;
+
+    let confirmPassword =
+        document.getElementById("confirmNewPassword").value;
+
+    let message = document.getElementById("passwordMessage");
+
+    if (!oldPassword || !newPassword || !confirmPassword) {
+
+        message.innerText = "Please complete all fields.";
+
+        return;
+
+    }
+
+    if (oldPassword !== account.password) {
+
+        message.innerText = "Current password is incorrect.";
+
+        return;
+
+    }
+
+    if (newPassword.length < 6) {
+
+        message.innerText = "Password must be at least 6 characters.";
+
+        return;
+
+    }
+
+    if (newPassword !== confirmPassword) {
+
+        message.innerText = "New passwords do not match.";
+
+        return;
+
+    }
+
+    account.password = newPassword;
+
+    saveAccount(account);
+
+    document.getElementById("oldPassword").value = "";
+
+    document.getElementById("newPassword").value = "";
+
+    document.getElementById("confirmNewPassword").value = "";
+
+    message.innerText = "Password successfully changed!";
+
+}
+
+
+// FORGOT PASSWORD - DEMO ONLY
+
+function resetPassword() {
+
+    let email = document.getElementById("forgotEmail")
+        .value.trim().toLowerCase();
+
+    let password = document.getElementById("forgotNewPassword").value;
+
+    let message = document.getElementById("forgotMessage");
+
+    let users = getUsers();
+
+    let account = users.find(user => user.email === email);
+
+    if (!email || !password) {
+
+        message.innerText = "Please complete all fields.";
+
+        return;
+
+    }
+
+    if (!account) {
+
+        message.innerText = "Email address not found.";
+
+        return;
+
+    }
+
+    if (password.length < 6) {
+
+        message.innerText = "Password must be at least 6 characters.";
+
+        return;
+
+    }
+
+    account.password = password;
+
+    localStorage.setItem("users", JSON.stringify(users));
+
+    alert("Password successfully reset!");
+
+    document.getElementById("forgotEmail").value = "";
+
+    document.getElementById("forgotNewPassword").value = "";
+
+    showPage("loginPage");
+
+}
+
+
+// LOG OUT
+
+function logout() {
+
+    if (!confirm("Are you sure you want to log out?")) {
+
+        return;
+
+    }
+
+    localStorage.removeItem("loggedInUser");
+
+    document.getElementById("loginPassword").value = "";
+
+    alert("You have successfully logged out!");
+
+    showPage("loginPage");
+
+}
+
+</script>
+
+</body>
+</html>
